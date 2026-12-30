@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>운동 코치</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14171c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="운동 코치">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app" data-phase="idle">
+  <header><span id="pos"></span><button id="openProgram" class="quiet">프로그램</button></header>
+  <section id="stage">
+    <h1 id="name"></h1>
+    <p id="meta"></p>
+    <div id="big" aria-hidden="true"></div>
+    <p id="sub"></p>
+    <div id="bar"><i></i></div>
+    <p id="next"></p>
+  </section>
+  <p id="notice" role="status" hidden></p>
+  <footer>
+    <div class="row">
+      <button id="endSet">세트 끝</button>
+      <button id="skip">건너뛰기</button>
+    </div>
+    <button id="main" disabled>준비 중</button>
+  </footer>
+</main>
+<dialog id="sheet">
+  <div class="sheethead"><h2>프로그램</h2><button id="closeSheet" class="quiet">닫기</button></div>
+  <ol id="list"></ol>
+  <h3>프로그램 바꾸기</h3>
+  <p class="help">Claude가 짠 프로그램을 복사해 아래 칸에 붙여 넣으세요. 표나 목록도 읽습니다.</p>
+  <textarea id="paste" rows="6" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="프로그램 붙여 넣기" placeholder="벤치프레스 | 3세트 | 10회 | 40kg | 1회 3초 | 휴식 1분 30초"></textarea>
+  <div id="preview" hidden></div>
+  <button id="apply" class="solid" disabled>이 프로그램으로 바꾸기</button>
+  <div class="row small"><button id="copyAsk" class="quiet">Claude에게 보낼 요청문 복사</button><button id="editCurrent" class="quiet">지금 프로그램 고치기</button></div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
